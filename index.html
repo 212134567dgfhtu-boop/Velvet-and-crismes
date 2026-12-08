@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet & Crimson | Artisanal Cakes Colombo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for luxury bakery touch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        },
+                        obsidian: {
+                            800: '#18181b',
+                            900: '#0f0f11',
+                            950: '#09090b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian-950 text-zinc-100 font-sans antialiased selection:bg-crimson-600 selection:text-white overflow-x-hidden">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-zinc-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-600 to-crimson-800 flex items-center justify-center shadow-lg shadow-crimson-900/40 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-cake-candles text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white">Velvet <span class="text-crimson-600">&</span> Crimson</span>
+                        <span class="block text-[10px] uppercase tracking-widest text-zinc-400">Colombo Artisanal Cakes</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                    <a href="#home" class="hover:text-crimson-500 transition-colors">Home</a>
+                    <a href="#menu" class="hover:text-crimson-500 transition-colors">Our Cakes</a>
+                    <a href="#custom-order" class="hover:text-crimson-500 transition-colors">Custom Orders</a>
+                    <a href="#contact" class="hover:text-crimson-500 transition-colors">Contact</a>
+                </div>
+
+                <!-- Right Actions: Cart & Mobile Menu -->
+                <div class="flex items-center gap-3">
+                    <!-- Cart Button -->
+                    <button onclick="toggleCartModal()" class="relative p-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-crimson-600/50 text-zinc-200 transition-all group" aria-label="Shopping Cart">
+                        <i class="fa-solid fa-bag-shopping text-lg group-hover:text-crimson-500 transition-colors"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-crimson-600 text-white text-xs font-bold flex items-center justify-center shadow-md">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-crimson-500" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900 border-b border-zinc-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-800 hover:text-crimson-500">Home</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-800 hover:text-crimson-500">Our Cakes</a>
+            <a href="#custom-order" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-800 hover:text-crimson-500">Custom Orders</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-800 hover:text-crimson-500">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Subtle Red Ambient Glow -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-crimson-700/20 rounded-full blur-[128px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-crimson-900/20 rounded-full blur-[128px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-950/80 border border-crimson-800/50 text-crimson-400 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-crimson-500 animate-pulse"></span>
+                        <span>Ayubowan! Freshly Baked Daily in Colombo</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                        Handcrafted Luxury Cakes in <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson-500 to-rose-400">Black & Crimson</span> Elegance
+                    </h1>
+                    
+                    <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        From rich Belgian dark chocolate gateaux to signature red velvet creations, every slice is baked with passion to make your Sri Lankan celebrations unforgettable.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-700 hover:from-crimson-500 hover:to-crimson-600 text-white font-semibold shadow-lg shadow-crimson-900/40 transition-all flex items-center justify-center gap-2">
+                            <span>Explore Cake Menu</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#custom-order" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-crimson-500"></i>
+                            <span>Order Custom Cake</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-zinc-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-bold text-white">100%</p>
+                            <p class="text-xs text-zinc-400">Fresh Ingredients</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-bold text-crimson-500">Same Day</p>
+                            <p class="text-xs text-zinc-400">Colombo Delivery</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-bold text-white">4.9 ★</p>
+                            <p class="text-xs text-zinc-400">Customer Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Image -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-zinc-800 shadow-2xl shadow-crimson-950/50 group">
+                        <img 
+                            src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=900&q=85" 
+                            alt="Signature Red Velvet Cake" 
+                            onerror="this.src='https://placehold.co/800x900/18181b/ef4444?text=Velvet+%26+Crimson+Cake'"
+                            class="w-full h-[400px] sm:h-[480px] object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent"></div>
+                        
+                        <!-- Floating Price Card -->
+                        <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-obsidian-950/90 backdrop-blur-md border border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-crimson-500">Bestseller</span>
+                                <h3 class="font-serif text-lg font-bold text-white">Royal Crimson Red Velvet</h3>
+                                <p class="text-xs text-zinc-400">1.5 kg • Cream Cheese Frosting</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-lg font-bold text-white">Rs. 6,500</span>
+                                <button onclick="addToCart(1)" class="mt-1 px-3 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white text-xs font-semibold transition-colors">
+                                    + Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cake Menu & Gallery Section -->
+    <section id="menu" class="py-20 bg-obsidian-900/60 border-y border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-crimson-500 font-semibold text-sm uppercase tracking-wider">Freshly Baked Creations</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Our Signature Cake Collection</h2>
+                <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+                    Browse our curated menu with transparent LKR pricing. Select a category or add your favorites directly to your order bag.
+                </p>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="category-filters">
+                <button onclick="filterCakes('All')" data-category="All" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-crimson-600 text-white shadow-lg shadow-crimson-900/30">
+                    All Cakes
+                </button>
+                <button onclick="filterCakes('Birthday')" data-category="Birthday" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-crimson-600/50">
+                    Birthday Cakes
+                </button>
+                <button onclick="filterCakes('Chocolate')" data-category="Chocolate" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-crimson-600/50">
+                    Chocolate Lovers
+                </button>
+                <button onclick="filterCakes('Wedding')" data-category="Wedding" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-crimson-600/50">
+                    Wedding & Tiers
+                </button>
+                <button onclick="filterCakes('Cupcakes')" data-category="Cupcakes" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-crimson-600/50">
+                    Cupcakes & Boxes
+                </button>
+            </div>
+
+            <!-- Cake Cards Grid -->
+            <div id="cake-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Cake & Sri Lankan Celebration Section -->
+    <section id="custom-order" class="py-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-zinc-900 via-obsidian-900 to-crimson-950/30 rounded-3xl border border-zinc-800 p-6 sm:p-10 lg:p-14 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Left Info -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-crimson-600/20 border border-crimson-500/30 text-crimson-400 text-xs font-semibold uppercase tracking-wider">
+                            Bespoke Designs
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+                            Dreaming of a Custom Cake?
+                        </h2>
+                        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                            Planning an Avurudu gathering, a milestone birthday, an engagement, or a corporate event in Sri Lanka? Tell us your flavor, weight, and theme—our pastry chefs will craft it to perfection.
+                        </p>
+                        
+                        <ul class="space-y-3 text-sm text-zinc-300 pt-2">
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-crimson-600/20 text-crimson-500 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                                Custom Sinhala or English cake toppers & messages
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-crimson-600/20 text-crimson-500 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                                Eggless & sugar-conscious options available
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-crimson-600/20 text-crimson-500 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                                Islandwide chiller delivery coordination
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Right Custom Inquiry Form -->
+                    <div class="lg:col-span-7 bg-obsidian-950/90 p-6 sm:p-8 rounded-2xl border border-zinc-800">
+                        <form id="custom-cake-form" onsubmit="handleCustomOrderSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Your Name *</label>
+                                    <input type="text" required placeholder="e.g. Kasun Perera" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-600 transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Phone / WhatsApp *</label>
+                                    <input type="tel" required placeholder="e.g. 077 123 4567" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-600 transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Occasion</label>
+                                    <select class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-600 transition-colors">
+                                        <option>Birthday Party</option>
+                                        <option>Wedding / Homecoming</option>
+                                        <option>Anniversary</option>
+                                        <option>Corporate Event</option>
+                                        <option>Other Celebration</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Preferred Weight</label>
+                                    <select class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-600 transition-colors">
+                                        <option>1.0 kg (Serves 8-10)</option>
+                                        <option>1.5 kg (Serves 12-15)</option>
+                                        <option>2.0 kg (Serves 18-22)</option>
+                                        <option>3.0 kg+ (Multi-Tier)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Event Date *</label>
+                                    <input type="date" required class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-600 transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Flavor & Design Details *</label>
+                                <textarea rows="3" required placeholder="Describe your dream cake (e.g., Dark chocolate ganache with red roses and 'Suba Upandinayak' topper)..." class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-600 transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-semibold text-sm shadow-lg shadow-crimson-900/30 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Request Custom Quote</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact Section -->
+    <footer id="contact" class="bg-obsidian-950 border-t border-zinc-800/80 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-zinc-800/80">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-crimson-600 flex items-center justify-center">
+                            <i class="fa-solid fa-cake-candles text-white"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-white">Velvet <span class="text-crimson-600">&</span> Crimson</span>
+                    </div>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Colombo's premier boutique cake studio crafting luxury black & crimson desserts with authentic Sri Lankan hospitality.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-crimson-600 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-crimson-600 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#contact" aria-label="WhatsApp" class="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-crimson-600 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#home" class="hover:text-crimson-500 transition-colors">Home</a></li>
+                        <li><a href="#menu" class="hover:text-crimson-500 transition-colors">Cake Menu & Prices</a></li>
+                        <li><a href="#custom-order" class="hover:text-crimson-500 transition-colors">Custom Cake Orders</a></li>
+                        <li><button onclick="toggleCartModal()" class="hover:text-crimson-500 transition-colors">View Order Cart</button></li>
+                    </ul>
+                </div>
+
+                <!-- Bakery Hours -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Opening Hours</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li class="flex justify-between"><span>Mon - Fri:</span> <span class="text-zinc-200">8:30 AM – 8:00 PM</span></li>
+                        <li class="flex justify-between"><span>Saturday:</span> <span class="text-zinc-200">9:00 AM – 9:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sunday:</span> <span class="text-zinc-200">10:00 AM – 6:00 PM</span></li>
+                        <li class="text-xs text-crimson-400 pt-1">* Open on Poya & Mercantile Holidays for pre-orders</li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Visit Our Studio</h4>
+                    <ul class="space-y-3 text-sm text-zinc-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-crimson-500 mt-1"></i>
+                            <span>No. 42, Flower Road, Colombo 07, Sri Lanka</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-crimson-500"></i>
+                            <span>+94 11 268 4590 / +94 77 890 1234</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-crimson-500"></i>
+                            <span>orders@velvetandcrimson.lk</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+                <p>&copy; 2026 Velvet & Crimson Cake Boutique. All rights reserved.</p>
+                <p>Baked with ❤️ in Sri Lanka • Prices in LKR</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart & Order Summary Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCartModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Slide-over Panel -->
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-obsidian-900 border-l border-zinc-800 shadow-2xl flex flex-col justify-between h-full">
+                
+                <!-- Modal Header -->
+                <div class="px-6 py-5 border-b border-zinc-800 flex items-center justify-between bg-obsidian-950">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-bag-shopping text-crimson-500 text-lg"></i>
+                        <h3 class="font-serif text-xl font-bold text-white">Your Cake Order</h3>
+                    </div>
+                    <button onclick="toggleCartModal()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Cart Items Container -->
+                <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <!-- Cart items rendered dynamically -->
+                </div>
+
+                <!-- Cart Footer & Checkout -->
+                <div class="p-6 border-t border-zinc-800 bg-obsidian-950 space-y-4">
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between text-zinc-400">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">Rs. 0</span>
+                        </div>
+                        <div class="flex justify-between text-zinc-400">
+                            <span>Colombo Delivery</span>
+                            <span class="text-crimson-400 font-medium">Rs. 450</span>
+                        </div>
+                        <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-zinc-800">
+                            <span>Total (LKR)</span>
+                            <span id="cart-total" class="text-crimson-500">Rs. 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Checkout Details -->
+                    <div id="checkout-form-section" class="hidden space-y-3 pt-2 border-t border-zinc-800">
+                        <input type="text" id="customer-name" placeholder="Your Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-600">
+                        <input type="tel" id="customer-phone" placeholder="Mobile Number (e.g. 077 123 4567) *" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-600">
+                        <input type="text" id="customer-address" placeholder="Delivery Address in Colombo *" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-600">
+                    </div>
+
+                    <button id="checkout-btn" onclick="proceedToCheckout()" class="w-full py-3.5 px-6 rounded-xl bg-crimson-600 hover:bg-crimson-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-lg shadow-crimson-900/40 transition-all flex items-center justify-center gap-2">
+                        <span>Proceed to Checkout</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Curated Sri Lankan Cake Shop Catalog with LKR Pricing & Reliable Unsplash Food Photography
+        const cakesData = [
+            {
+                id: 1,
+                name: "Royal Crimson Red Velvet",
+                category: "Birthday",
+                weight: "1.5 kg",
+                price: 6500,
+                badge: "Bestseller",
+                description: "Velvety crimson sponge layered with rich Madagascar vanilla cream cheese frosting and red velvet crumbs.",
+                image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                name: "Midnight Belgian Truffle",
+                category: "Chocolate",
+                weight: "1.2 kg",
+                price: 5800,
+                badge: "Chef's Pick",
+                description: "Intense 70% dark Belgian chocolate ganache over moist cocoa sponge with glossy dark glaze.",
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                name: "Black Forest Cherry Gateau",
+                category: "Birthday",
+                weight: "1.5 kg",
+                price: 5400,
+                badge: "Classic",
+                description: "Layers of dark chocolate sponge, fresh whipped cream, tart Morello cherries, and dark chocolate shavings.",
+                image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                name: "Scarlet Rose Wedding Tier",
+                category: "Wedding",
+                weight: "3.0 kg",
+                price: 18500,
+                badge: "Luxury",
+                description: "Two-tier white chocolate & berry velvet masterpiece adorned with handcrafted crimson sugar roses.",
+                image: "https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                name: "Crimson Berry Cheesecake",
+                category: "Birthday",
+                weight: "1.0 kg",
+                price: 6200,
+                badge: "Fresh",
+                description: "Baked New York style cheesecake topped with a tangy strawberry and raspberry crimson compote.",
+                image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                name: "Dark Mocha Hazelnut Crunch",
+                category: "Chocolate",
+                weight: "1.2 kg",
+                price: 6400,
+                badge: "Rich",
+                description: "Ceylon espresso-infused chocolate layers with roasted hazelnut praline and silky mocha buttercream.",
+                image: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 7,
+                name: "Velvet & Noir Cupcake Box",
+                category: "Cupcakes",
+                weight: "Box of 6",
+                price: 2800,
+                badge: "Gift Box",
+                description: "Assortment of 3 Red Velvet & 3 Dark Chocolate Fudge cupcakes swirled with signature gourmet frosting.",
+                image: "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 8,
+                name: "Obsidian Gold Drip Cake",
+                category: "Wedding",
+                weight: "2.0 kg",
+                price: 11500,
+                badge: "Celebration",
+                description: "Dramatic charcoal-black cocoa buttercream finish accented with crimson macarons and edible gold leaf.",
+                image: "https://images.unsplash.com/photo-1562777717-dc6984f65a63?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // Shopping Cart State
+        let cart = [];
+        let isCheckoutStep = false;
+
+        // Format currency in Sri Lankan Rupees (LKR)
+        function formatLKR(amount) {
+            return 'Rs. ' + amount.toLocaleString('en-LK');
+        }
+
+        // Render Cake Cards into the Grid
+        function renderCakes(category = 'All') {
+            const grid = document.getElementById('cake-grid');
+            const filtered = category === 'All' 
+                ? cakesData 
+                : cakesData.filter(cake => cake.category === category);
+
+            grid.innerHTML = filtered.map(cake => `
+                <div class="group bg-obsidian-950 rounded-2xl border border-zinc-800/90 hover:border-crimson-600/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative h-56 overflow-hidden bg-zinc-900">
+                            <img 
+                                src="${cake.image}" 
+                                alt="${cake.name}" 
+                                onerror="this.src='https://placehold.co/600x500/18181b/ef4444?text=${encodeURIComponent(cake.name)}'"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent"></div>
+                            
+                            <!-- Category & Badge -->
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/85 backdrop-blur-md border border-zinc-700/70 text-[11px] font-semibold text-zinc-200">
+                                ${cake.category}
+                            </span>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-crimson-600 text-[11px] font-bold text-white shadow-md">
+                                ${cake.badge}
+                            </span>
+                            <span class="absolute bottom-3 left-3 text-xs font-medium text-zinc-300 bg-black/60 px-2.5 py-1 rounded-md backdrop-blur-sm">
+                                <i class="fa-solid fa-weight-scale text-crimson-500 mr-1"></i> ${cake.weight}
+                            </span>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-white group-hover:text-crimson-400 transition-colors">
+                                ${cake.name}
+                            </h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed mt-2 line-clamp-2">
+                                ${cake.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Price & Add Button -->
+                    <div class="px-5 pb-5 pt-3 border-t border-zinc-900 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-zinc-500 block">Price</span>
+                            <span class="text-lg font-bold text-white">${formatLKR(cake.price)}</span>
+                        </div>
+                        <button onclick="addToCart(${cake.id})" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-crimson-600 border border-zinc-700 hover:border-crimson-600 text-white text-xs font-semibold transition-all flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Category Filter Handler
+        function filterCakes(category) {
+            // Update active button styling
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-crimson-600 text-white shadow-lg shadow-crimson-900/30';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-crimson-600/50';
+                }
+            });
+            renderCakes(category);
+        }
+
+        // Add Item to Cart
+        function addToCart(cakeId) {
+            const cake = cakesData.find(c => c.id === cakeId);
+            if (!cake) return;
+
+            const existingItem = cart.find(item => item.id === cakeId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...cake, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added "${cake.name}" to your order bag!`);
+        }
+
+        // Update Item Quantity in Cart
+        function updateQuantity(cakeId, delta) {
+            const itemIndex = cart.findIndex(item => item.id === cakeId);
+            if (itemIndex === -1) return;
+
+            cart[itemIndex].quantity += delta;
+            if (cart[itemIndex].quantity <= 0) {
+                cart.splice(itemIndex, 1);
+            }
+            updateCartUI();
+        }
+
+        // Render Cart Modal Content & Totals
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                isCheckoutStep = false;
+                document.getElementById('checkout-form-section').classList.add('hidden');
+                checkoutBtn.disabled = true;
+                checkoutBtn.innerHTML = `<span>Your Bag is Empty</span>`;
+                subtotalEl.textContent = 'Rs. 0';
+                totalEl.textContent = 'Rs. 0';
+                
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-600 text-2xl mb-4">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </div>
+                        <h4 class="text-white font-semibold text-base">No cakes added yet</h4>
+                        <p class="text-zinc-400 text-xs mt-1 max-w-xs">Explore our menu and add delicious cakes to start your order.</p>
+                        <button onclick="toggleCartModal()" class="mt-5 px-5 py-2.5 rounded-xl bg-crimson-600 text-white text-xs font-semibold hover:bg-crimson-500 transition-colors">
+                            Browse Cakes
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            if (!isCheckoutStep) {
+                checkoutBtn.innerHTML = `<span>Proceed to Checkout</span> <i class="fa-solid fa-arrow-right"></i>`;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const deliveryFee = 450;
+            const total = subtotal + deliveryFee;
+
+            subtotalEl.textContent = formatLKR(subtotal);
+            totalEl.textContent = formatLKR(total);
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-obsidian-950 border border-zinc-800">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover flex-shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-semibold text-white truncate">${item.name}</h4>
+                        <p class="text-xs text-zinc-400">${item.weight} • ${formatLKR(item.price)}</p>
+                        <div class="flex items-center gap-3 mt-2">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs flex items-center justify-center">-</button>
+                            <span class="text-xs font-bold text-white">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-sm font-bold text-crimson-500">${formatLKR(item.price * item.quantity)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle Cart Drawer Modal
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+            updateCartUI();
+        }
+
+        // Handle Checkout Flow inside Modal
+        function proceedToCheckout() {
+            if (cart.length === 0) return;
+
+            const formSection = document.getElementById('checkout-form-section');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (!isCheckoutStep) {
+                isCheckoutStep = true;
+                formSection.classList.remove('hidden');
+                checkoutBtn.innerHTML = `<i class="fa-solid fa-check-circle"></i> <span>Confirm & Place Order</span>`;
+                return;
+            }
+
+            // Validate fields
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+
+            if (!name || !phone || !address) {
+                showToast("Please fill in your name, phone, and Colombo delivery address.", "error");
+                return;
+            }
+
+            // Complete Order
+            cart = [];
+            isCheckoutStep = false;
+            document.getElementById('customer-name').value = '';
+            document.getElementById('customer-phone').value = '';
+            document.getElementById('customer-address').value = '';
+            
+            updateCartUI();
+            toggleCartModal();
+            showToast(`Thank you, ${name}! Your cake order has been received. We will call ${phone} shortly.`);
+        }
+
+        // Custom Order Form Submission
+        function handleCustomOrderSubmit(event) {
+            event.preventDefault();
+            event.target.reset();
+            showToast("Custom cake inquiry sent! Our Colombo pastry chef will WhatsApp you within 2 hours.");
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        }
+
+        // Custom Toast Notification System (Zero alert() usage)
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const borderColor = type === "error" ? "border-amber-500" : "border-crimson-600";
+            const iconClass = type === "error" ? "fa-circle-exclamation text-amber-500" : "fa-circle-check text-crimson-500";
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-xl bg-obsidian-900/95 backdrop-blur-md border ${borderColor} text-white text-xs sm:text-sm shadow-2xl transform transition-all duration-300 translate-y-4 opacity-0 max-w-sm`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} text-base flex-shrink-0"></i>
+                <p class="leading-snug">${message}</p>
+            `;
+
+            container.appendChild(toast);
+
+            // Animate in
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            // Remove after 4 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCakes('All');
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
